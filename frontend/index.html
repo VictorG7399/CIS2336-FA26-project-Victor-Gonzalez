@@ -84,10 +84,12 @@
     }
     .welcome h2, .page-heading h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; line-height: 1.1; }
     .welcome p { color: var(--muted); line-height: 1.8; }
-    .contact-card { padding: 1.5rem; border: 1px solid var(--line); border-radius: 16px; background: white; }
+    .contact-card { display: flex; align-items: center; gap: 1.25rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 16px; background: white; }
+    .contact-photo { width: 112px; height: 112px; flex: 0 0 112px; border-radius: 50%; object-fit: cover; object-position: center 38%; }
+    .contact-details { min-width: 0; }
     .contact-card h3 { margin-bottom: .6rem; }
     .contact-card p { margin: .25rem 0; }
-    .contact-card a { color: var(--red); }
+    .contact-card a { color: var(--red); overflow-wrap: anywhere; }
     .content-wrap { width: min(800px, calc(100% - 2.5rem)); margin: 4rem auto 5rem; }
     .page-heading { margin-bottom: 2rem; }
     .page-heading h1 { margin-bottom: .75rem; }
@@ -140,6 +142,8 @@
       .field.full { grid-column: auto; }
       .brand-name { font-size: .9rem; }
       .nav-button { font-size: .86rem; padding-inline: .62rem; }
+      .contact-card { gap: .9rem; padding: 1.1rem; }
+      .contact-photo { width: 84px; height: 84px; flex-basis: 84px; }
     }
   </style>
 </head>
@@ -180,9 +184,12 @@
         <div>
           <p>Whether you’re meeting classmates, working on a project, or taking a pause between classes, the Student Center is here to make your day on campus a little better.</p>
           <aside class="contact-card" aria-labelledby="contact-title">
-            <h3 id="contact-title">Developer Contact</h3>
-            <p>Victor Gonzalez</p>
-            <p><a href="mailto:Vagonz29@cougarnet.uh.edu">Vagonz29@cougarnet.uh.edu</a></p>
+            <img class="contact-photo" src="/images/IMG_7569.jpeg" alt="Portrait of Victor Gonzalez" width="112" height="112" loading="lazy">
+            <div class="contact-details">
+              <h3 id="contact-title">Developer Contact</h3>
+              <p>Victor Gonzalez</p>
+              <p><a href="mailto:Vagonz29@cougarnet.uh.edu">Vagonz29@cougarnet.uh.edu</a></p>
+            </div>
           </aside>
         </div>
       </div>
@@ -192,7 +199,7 @@
       <header class="page-heading">
         <p class="eyebrow">Good to know</p>
         <h1 id="faq-title" tabindex="-1">Frequently asked questions</h1>
-        <p>Quick answers to help you make the most of the Student Center.</p>
+        <p>Got questions? We’ve got answers.</p>
       </header>
       <div class="faq-list">
         <details>
@@ -283,7 +290,7 @@
 
   <footer>
     <div class="footer-inner">
-      <span><strong>UH Sugar Land Student Center</strong> · A place to find your people.</span>
+      <span><strong>UH Sugar Land Student Center</strong> · A space for all Coogs.</span>
       <span>University of Houston · Sugar Land, Texas</span>
     </div>
   </footer>

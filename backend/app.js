@@ -14,6 +14,7 @@ const rooms = [
 const bookings = Object.fromEntries(rooms.map((room) => [room.id, []]));
 
 app.use(express.json({ limit: "10kb" }));
+app.use("/images", express.static(path.join(__dirname, "..", "images")));
 app.use(express.static(path.join(__dirname, "..", "frontend")));
 
 function isValidDate(date) {
